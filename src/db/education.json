@@ -3,6 +3,21 @@
 		"level": "Graduate",
 		"degree": "Master of Science",
 		"majors": [
+			"Game Development"
+		],
+		"minors": [],
+		"institution": "DigiPen Institute of Technology",
+		"location": "Redmond, WA",
+		"from": "August 2026",
+		"to": "Present",
+		"status": "enrolled",
+		"gpa": "4.0",
+		"bullet-points": []
+	},
+	{
+		"level": "Graduate",
+		"degree": "Master of Science",
+		"majors": [
 			"Computer Science"
 		],
 		"minors": [],
@@ -54,7 +69,7 @@
 		"location": "Everett, WA",
 		"from": "September 2017",
 		"to": "June 2019",
-		"status": "transfered",
+		"status": "transferred",
 		"gpa": "3.74",
 		"bullet-points": [
 			"Running Start full-time as a high school upperclassman",
