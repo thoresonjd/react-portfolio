@@ -3,7 +3,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 1420",
 		"name": "Programming & Problem Solving I",
-		"quarter": "Fall",
+		"term": "Fall",
 		"year": 2019,
 		"grade": "A"
 	},
@@ -11,7 +11,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 1430",
 		"name": "Programming & Problem Solving II",
-		"quarter": "Winter",
+		"term": "Winter",
 		"year": 2020,
 		"grade": "A-"
 	},
@@ -19,7 +19,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 2430",
 		"name": "Data Structures",
-		"quarter": "Spring",
+		"term": "Spring",
 		"year": 2020,
 		"grade": "A-"
 	},
@@ -27,7 +27,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 2500",
 		"name": "Computer Organization",
-		"quarter": "Fall",
+		"term": "Fall",
 		"year": 2020,
 		"grade": "A"
 	},
@@ -35,7 +35,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 2600",
 		"name": "Foundations of Computer Science",
-		"quarter": "Spring",
+		"term": "Spring",
 		"year": 2020,
 		"grade": "A"
 	},
@@ -43,7 +43,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 3200",
 		"name": "Object-Oriented Development",
-		"quarter": "Fall",
+		"term": "Fall",
 		"year": 2020,
 		"grade": "A"
 	},
@@ -51,7 +51,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 3300",
 		"name": "Fundamentals of Databases",
-		"quarter": "Spring",
+		"term": "Spring",
 		"year": 2021,
 		"grade": "A"
 	},
@@ -59,7 +59,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 3400",
 		"name": "Languages & Computation",
-		"quarter": "Spring",
+		"term": "Spring",
 		"year": 2021,
 		"grade": "A"
 	},
@@ -67,7 +67,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 3500",
 		"name": "Computing Systems",
-		"quarter": "Spring",
+		"term": "Spring",
 		"year": 2021,
 		"grade": "A-"
 	},
@@ -75,7 +75,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 4100",
 		"name": "Design & Analysis of Algorithms",
-		"quarter": "Winter",
+		"term": "Winter",
 		"year": 2021,
 		"grade": "A-"
 	},
@@ -83,7 +83,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 4240",
 		"name": "Software as a Service",
-		"quarter": "Winter",
+		"term": "Winter",
 		"year": 2021,
 		"grade": "A"
 	},
@@ -91,7 +91,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 4330",
 		"name": "Big Data Analytics",
-		"quarter": "Winter",
+		"term": "Winter",
 		"year": 2022,
 		"grade": "A"
 	},
@@ -99,7 +99,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 4800",
 		"name": "Technical Communication & Project Management",
-		"quarter": "Fall",
+		"term": "Fall",
 		"year": 2021,
 		"grade": "A"
 	},
@@ -107,7 +107,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 4870",
 		"name": "Software Engineering & Project Development I",
-		"quarter": "Fall",
+		"term": "Fall",
 		"year": 2021,
 		"grade": "A"
 	},
@@ -115,7 +115,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 4880",
 		"name": "Software Engineering & Project Development II",
-		"quarter": "Winter",
+		"term": "Winter",
 		"year": 2022,
 		"grade": "A"
 	},
@@ -123,7 +123,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 4890",
 		"name": "Software Engineering & Project Development III",
-		"quarter": "Spring",
+		"term": "Spring",
 		"year": 2022,
 		"grade": "A"
 	},
@@ -131,7 +131,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5200",
 		"name": "Software Architecture & Design",
-		"quarter": "Spring",
+		"term": "Spring",
 		"year": 2022,
 		"grade": "A"
 	},
@@ -139,7 +139,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5210",
 		"name": "Software Testing & Debugging",
-		"quarter": "Spring",
+		"term": "Spring",
 		"year": 2022,
 		"grade": "A"
 	},
@@ -147,7 +147,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5300",
 		"name": "Physical Database Design & Optimization",
-		"quarter": "Winter",
+		"term": "Winter",
 		"year": 2023,
 		"grade": "A"
 	},
@@ -155,7 +155,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5510",
 		"name": "Computer Networks",
-		"quarter": "Spring",
+		"term": "Spring",
 		"year": 2023,
 		"grade": "A"
 	},
@@ -163,7 +163,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5520",
 		"name": "Distributed Systems",
-		"quarter": "Fall",
+		"term": "Fall",
 		"year": 2022,
 		"grade": "A"
 	},
@@ -171,7 +171,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5600",
 		"name": "Parallel Computing",
-		"quarter": "Winter",
+		"term": "Winter",
 		"year": 2023,
 		"grade": "A"
 	},
@@ -179,7 +179,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5610",
 		"name": "Artificial Intelligence",
-		"quarter": "Fall",
+		"term": "Fall",
 		"year": 2022,
 		"grade": "A"
 	},
@@ -187,7 +187,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5700",
 		"name": "Computer Graphics",
-		"quarter": "Fall",
+		"term": "Fall",
 		"year": 2021,
 		"grade": "A"
 	},
@@ -195,7 +195,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5800",
 		"name": "Ethics & Professional Issues in Computing",
-		"quarter": "Winter",
+		"term": "Winter",
 		"year": 2023,
 		"grade": "A"
 	},
@@ -203,7 +203,7 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5890",
 		"name": "Seminar",
-		"quarter": "Fall",
+		"term": "Fall",
 		"year": 2022,
 		"grade": "A"
 	},
@@ -211,8 +211,24 @@
 		"institution": "Seattle University",
 		"number": "CPSC 5950",
 		"name": "Internship",
-		"quarter": "Summer",
+		"term": "Summer",
 		"year": 2022,
+		"grade": "A"
+	},
+	{
+		"institution": "DigiPen Institute of Technology",
+		"number": "CS 5000",
+		"name": "Data Structures and Algorithms",
+		"term": "Fall",
+		"year": 2026,
+		"grade": "A"
+	},
+	{
+		"institution": "DigiPen Institute of Technology",
+		"number": "CS 5001",
+		"name": "Object-Oriented Design & Programming (C++)",
+		"term": "Fall",
+		"year": 2026,
 		"grade": "A"
 	}
 ]

@@ -4,7 +4,7 @@ import TabTitle from '../TabTitle';
 import { useStyles } from '../../theme';
 import courses from '../../db/courses.json';
 
-const columns: string[] = ['Institution', 'Number', 'Name', 'Quarter', 'Year', 'Grade'];
+const columns: string[] = ['Institution', 'Number', 'Name', 'Term', 'Year', 'Grade'];
 
 export const Courses: React.FC = (): JSX.Element => {
 	const classes: any = useStyles();
@@ -33,7 +33,7 @@ export const Courses: React.FC = (): JSX.Element => {
 									<TableCell className={classes.bodyText}>{course.institution}</TableCell>
 									<TableCell className={classes.bodyText}>{course.number}</TableCell>
 									<TableCell className={classes.bodyText}>{course.name}</TableCell>
-									<TableCell className={classes.bodyText}>{course.quarter}</TableCell>
+									<TableCell className={classes.bodyText}>{course.term}</TableCell>
 									<TableCell className={classes.bodyText}>{course.year}</TableCell>
 									<TableCell className={classes.bodyText}>{course.grade}</TableCell>
 								</TableRow>
