@@ -1,5 +1,45 @@
 [
     {
+        "title": "Space Invaders FTXUI",
+        "from": "",
+        "to": "",
+        "description": "An implementation of Space Invaders in modern C++ using FTXUI.",
+        "bullet-points": [],
+        "ref": "https://github.com/thoresonjd/space-invaders-ftxui"
+    },
+    {
+        "title": "Graphics Engine Terminal",
+        "from": "",
+        "to": "",
+        "description": "A simple graphics engine for rendering three-dimensional objects in the terminal as ASCII art.",
+        "bullet-points": [],
+        "ref": "https://github.com/thoresonjd/graphics-engine-terminal"
+    },
+    {
+        "title": "Snake Terminal",
+        "from": "",
+        "to": "",
+        "description": "An implementation of Snake; written in C and playable within the terminal.",
+        "bullet-points": [],
+        "ref": "https://github.com/thoresonjd/snake-terminal"
+    },
+    {
+        "title": "Random Walk Terminal",
+        "from": "",
+        "to": "",
+        "description": "A random walk implementation conducted within the terminal.",
+        "bullet-points": [],
+        "ref": "https://github.com/thoresonjd/random-walk-terminal"
+    },
+	{
+        "title": "asciigol",
+        "from": "",
+        "to": "",
+        "description": "An implementation of Conway's Game of Life, written in C, that renders as ASCII in the terminal.",
+        "bullet-points": [],
+        "ref": "https://github.com/thoresonjd/asciigol"
+    },
+    {
         "title": "Schrodle",
         "from": "February 2024",
         "to": "May 2024",
@@ -128,17 +168,6 @@
 			"Python, VS Code"
 		],
 		"ref": "https://github.com/a-wallen/stm-toolkit"
-	},
-	{
-		"title": "WinPyTools",
-		"from": "January 2022",
-		"to": "January 2022",
-		"description": "",
-		"bullet-points": [
-			"Windows shortcuts with hotkey commands",
-			"Python, VS Code"
-		],
-		"ref": "https://github.com/thoresonjd/WinPyTools"
 	},
 	{
 		"title": "Portal Illusion",
