@@ -8,6 +8,13 @@ import name from '../../assets/gifs/justin-jitter.gif';
 import alias from '../../assets/gifs/exulgor-jitter.gif';
 import about from '../../db/about.json';
 
+const assets = import.meta.glob('../../assets/**/*', {
+	eager: true,
+	import: 'default',
+}) as Record<string, string>;
+
+const require = (path: string): string => assets[path] ?? '';
+
 export const About: React.FC = (): JSX.Element => {
 	const classes: any = useStyles();
 	const title: string = 'About';
