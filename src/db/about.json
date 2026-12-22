@@ -1,0 +1,51 @@
+{
+	"name": "Your Name",
+	"tagline": "IT services & web development",
+	"stats": [
+		{
+			"value": "50+",
+			"label": "Clients helped"
+		},
+		{
+			"value": "24h",
+			"label": "Average reply"
+		},
+		{
+			"value": "5 yrs",
+			"label": "In the field"
+		}
+	],
+	"booking": "https://cal.com/your-username",
+	"links": [
+		{
+			"title": "Email",
+			"value": "you@example.com",
+			"ref": "mailto:you@example.com",
+			"icon-path": "assets/icons/mail.svg"
+		},
+		{
+			"title": "GitHub",
+			"value": "your-username",
+			"ref": "https://github.com/your-username",
+			"icon-path": "assets/icons/github.svg"
+		},
+		{
+			"title": "LinkedIn",
+			"value": "your-profile",
+			"ref": "https://www.linkedin.com/in/your-profile",
+			"icon-path": "assets/icons/linkedin.svg"
+		},
+		{
+			"title": "Instagram",
+			"value": "@your-username",
+			"ref": "https://www.instagram.com/your-username",
+			"icon-path": "assets/icons/instagram.svg"
+		},
+		{
+			"title": "X",
+			"value": "@your-username",
+			"ref": "https://x.com/your-username",
+			"icon-path": "assets/icons/x.svg"
+		}
+	]
+}

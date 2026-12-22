@@ -1,0 +1,227 @@
+/* Reset */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Keeps the footer at the bottom on short pages */
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-main {
+  flex: 1 0 auto;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+
+/*
+ * The page scrollbar is hidden here and drawn over the content by the ScrollBar component,
+ * so it takes no width and the layout doesn't shift between pages that do and don't scroll.
+ */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Any smaller scrolling boxes get a thin themed scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent-deep) transparent;
+}
+
+/* Fonts */
+
+@font-face {
+  font-family: 'press-start';
+  src: url(./assets/fonts/press-start-2p-regular.ttf);
+}
+
+/* Cursors from https://www.cursors-4u.com */
+
+a, button {
+  cursor: url(https://cur.cursors-4u.net/symbols/sym-1/sym57.cur), auto !important;
+}
+
+/*
+ * Theme colors
+ * The --color-* variables are set from src/theme/palettes.ts by PaletteProvider;
+ * these defaults (the violet palette) only cover the moment before it runs.
+ */
+
+:root {
+  --color-background: #1a0a2e;
+  --color-background-rgb: 26, 10, 46;
+  --color-accent: #d8b4fe;
+  --color-accent-soft: #c084fc;
+  --color-accent-deep: #9333ea;
+  --color-accent-deep-rgb: 147, 51, 234;
+  --color-glow: #a855f7;
+  --color-glow-rgb: 168, 85, 247;
+  --image-hue-shift: 0deg;
+}
+
+/* Recolors the purple artwork (logo, profile picture) to match the palette */
+.palette-image {
+  filter: hue-rotate(var(--image-hue-shift));
+  transition: filter 0.4s ease;
+}
+
+/* Body */
+
+body {
+  background: var(--color-background) !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  transition: background-color 0.4s ease;
+}
+
+/* UFO lights blink in sequence (delays set per light in Ufo.tsx) */
+.ufo-light {
+  animation: ufo-blink 1.2s steps(1) infinite;
+}
+
+@keyframes ufo-blink {
+  50% { fill: var(--color-accent-deep); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+  /* Cathode-ray tube monitor scanlines */
+  body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 100;
+    pointer-events: none;
+    background: 
+      linear-gradient(rgba(var(--color-glow-rgb), 0.14) 50%, rgba(0, 0, 0, 0.28) 50%),
+      linear-gradient(90deg, rgba(var(--color-accent-deep-rgb), 0.07), rgba(var(--color-glow-rgb), 0.045), rgba(var(--color-accent-deep-rgb), 0.07));
+    background-size: 
+      100% 2px,
+      1px 100%;
+    box-shadow: inset 0 0 80px #000; /* Vignette */
+  }
+
+  /* Flicker */
+  body::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    opacity: 0;
+    z-index: 100;
+    pointer-events: none;
+    background: rgba(var(--color-background-rgb), 0.14);
+    animation: flicker 0.15s infinite;
+  }
+
+/* Keyframes */
+
+@keyframes flicker {
+  0% { opacity: 0.27861; }
+  5% { opacity: 0.34769; }
+  10% { opacity: 0.23604; }
+  15% { opacity: 0.90626; }
+  20% { opacity: 0.18128; } 
+  25% { opacity: 0.83891; }
+  30% { opacity: 0.65583; }
+  35% { opacity: 0.67807; }
+  40% { opacity: 0.26559; }
+  45% { opacity: 0.84693; }
+  50% { opacity: 0.96019; }
+  55% { opacity: 0.08594; }
+  60% { opacity: 0.20313; }
+  65% { opacity: 0.71988; }
+  70% { opacity: 0.53455; }
+  75% { opacity: 0.37288; }
+  80% { opacity: 0.71428; }
+  85% { opacity: 0.70419; }
+  90% { opacity: 0.7003; }
+  95% { opacity: 0.36108; }
+  100% { opacity: 0.24387; }
+}
+
+/* --- Home: name only — glitch via text-shadow + skew (no extra layers / bars behind text) --- */
+
+/* Everything after the UFO sits above its tractor beam */
+.home-glitch-hero > *:not(:first-child) {
+  position: relative;
+  z-index: 1;
+}
+
+.home-glitch-hero {
+  margin: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+/* Glitching pixel title on the home page */
+.home-glitch {
+  margin: 0;
+  font-family: 'press-start', monospace;
+  font-weight: normal;
+  color: var(--color-accent);
+  text-transform: none;
+  font-size: clamp(1.75rem, 11vmin, 4.75rem);
+  line-height: 1.25;
+  animation: home-glitch-chroma 4s ease-in-out infinite,
+    home-glitch-skew 5s 4s infinite;
+}
+
+@keyframes home-glitch-chroma {
+  0%,
+  90%,
+  100% {
+    text-shadow:
+      -3px 0 var(--color-accent-deep),
+      3px 0 var(--color-accent-soft);
+  }
+  92% {
+    text-shadow:
+      -6px 0 var(--color-accent-deep),
+      5px 0 var(--color-accent-soft);
+  }
+  94% {
+    text-shadow:
+      -2px 0 var(--color-glow),
+      2px 0 var(--color-accent);
+  }
+}
+
+@keyframes home-glitch-skew {
+  1% {
+    transform: rotateX(8deg) skewX(18deg);
+  }
+  2% {
+    transform: rotateX(0deg) skewX(0deg);
+  }
+}

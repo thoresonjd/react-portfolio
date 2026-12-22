@@ -1,0 +1,68 @@
+[
+	{
+		"title": "Web Development",
+		"icon": "web",
+		"description": "Fast, mobile-friendly websites for small businesses and personal brands, built so you can update them yourself.",
+		"features": [
+			"Custom design, no page-builder bloat",
+			"Hosting, domain and email setup",
+			"Basic SEO and analytics"
+		],
+		"price": "From $800"
+	},
+	{
+		"title": "IT Support",
+		"icon": "support",
+		"description": "Help with the everyday tech problems that slow you down, on-site or over a remote session.",
+		"features": [
+			"Troubleshooting and repairs",
+			"Software installs and updates",
+			"New device setup"
+		],
+		"price": "$60 / hour"
+	},
+	{
+		"title": "Network Setup",
+		"icon": "network",
+		"description": "Reliable Wi-Fi and wired networks for homes and small offices, with no more dead zones.",
+		"features": [
+			"Mesh Wi-Fi and router setup",
+			"Separate guest network",
+			"Printer and device sharing"
+		],
+		"price": "From $250"
+	},
+	{
+		"title": "Cloud & Backups",
+		"icon": "cloud",
+		"description": "Keep your files safe and reachable from anywhere, with backups that run on their own.",
+		"features": [
+			"Google Workspace or Microsoft 365",
+			"Automatic offsite backups",
+			"Moving data off old machines"
+		],
+		"price": "From $150"
+	},
+	{
+		"title": "Security Checkups",
+		"icon": "security",
+		"description": "Find and fix the weak spots before they turn into a bad day.",
+		"features": [
+			"Password manager and 2FA rollout",
+			"Device updates and antivirus",
+			"Old account cleanup"
+		],
+		"price": "$120 flat"
+	},
+	{
+		"title": "Custom Software",
+		"icon": "code",
+		"description": "Small tools and automations that take repetitive work off your plate.",
+		"features": [
+			"Scripts and scheduled jobs",
+			"Spreadsheet and form tools",
+			"Connecting the apps you already use"
+		],
+		"price": "Custom quote"
+	}
+]

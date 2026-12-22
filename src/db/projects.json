@@ -1,0 +1,58 @@
+[
+	{
+		"title": "Corner Café website",
+		"category": "Website",
+		"icon": "web",
+		"year": "2026",
+		"description": "A fast, mobile-first site with an online menu and table bookings, replacing a slow page-builder site the owners couldn't edit.",
+		"result": "Online bookings up 40% in the first month",
+		"tags": [
+			"React",
+			"Netlify",
+			"Booking widget"
+		],
+		"ref": "https://example.com",
+		"ref-label": "Live site",
+		"github": "https://github.com/your-username/corner-cafe"
+	},
+	{
+		"title": "Dental office network",
+		"category": "Network",
+		"icon": "network",
+		"year": "2026",
+		"description": "Swapped consumer routers for a managed mesh network, split staff and guest Wi-Fi, and set up nightly offsite backups.",
+		"result": "No Wi-Fi dropouts since launch",
+		"tags": [
+			"Mesh Wi-Fi",
+			"VLANs",
+			"Backups"
+		],
+		"ref": "https://example.com",
+		"ref-label": "Case study"
+	},
+	{
+		"title": "Inventory sync",
+		"category": "Automation",
+		"icon": "code",
+		"year": "2025",
+		"description": "A small Python tool that keeps a shop's stock spreadsheet and online store in sync every hour.",
+		"result": "Saves about 5 hours of data entry a week",
+		"tags": [
+			"Python",
+			"Google Sheets API"
+		],
+		"github": "https://github.com/your-username/inventory-sync"
+	},
+	{
+		"title": "Family office setup",
+		"category": "IT support",
+		"icon": "security",
+		"year": "2025",
+		"description": "New laptops, a shared password manager and two-factor sign-in for a family running two small businesses from home.",
+		"result": "Every account now behind 2FA",
+		"tags": [
+			"Password manager",
+			"Microsoft 365"
+		]
+	}
+]

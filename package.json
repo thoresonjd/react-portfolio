@@ -1,0 +1,47 @@
+{
+	"name": "alien-portfolio-template",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"start": "npm run lint:check && vite",
+		"dev": "vite",
+		"build": "tsc && vite build",
+		"preview": "vite preview",
+		"lint:check": "eslint src",
+		"lint:fix": "eslint src --fix",
+		"predeploy": "npm run build",
+		"deploy": "gh-pages -d build"
+	},
+	"dependencies": {
+		"@emotion/react": "^11.10.0",
+		"@emotion/styled": "^11.10.0",
+		"@fontsource/jetbrains-mono": "^5.3.1",
+		"@mui/icons-material": "^5.8.4",
+		"@mui/material": "^5.10.0",
+		"@mui/styles": "^5.10.0",
+		"bootstrap": "^5.2.2",
+		"react": "^18.2.0",
+		"react-bootstrap": "^2.5.0",
+		"react-dom": "^18.2.0",
+		"react-helmet-async": "^1.3.0",
+		"react-router-dom": "^7.18.8",
+		"react-tsparticles": "^2.2.1",
+		"tsparticles": "^2.2.1"
+	},
+	"devDependencies": {
+		"@eslint-react/eslint-plugin": "^5.30.9",
+		"@eslint/js": "^10.0.1",
+		"@stylistic/eslint-plugin": "^6.1.0",
+		"@types/node": "^22.20.8",
+		"@types/react": "^18.0.17",
+		"@types/react-dom": "^18.0.6",
+		"@vitejs/plugin-react": "^6.3.1",
+		"eslint": "^10.17.0",
+		"gh-pages": "^6.3.0",
+		"globals": "^17.15.1",
+		"typescript": "~6.0.3",
+		"typescript-eslint": "^8.77.0",
+		"vite": "^8.4.5"
+	}
+}
