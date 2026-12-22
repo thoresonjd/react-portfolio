@@ -3,16 +3,16 @@
     Personal Portfolio Website<br />
     <a href="https://exulgor.com">exulgor.com</a>
   </h1>
-  <img src="./assets/alien-lime.png" style="width: 25vw;" alt="alien"/><br />
-  <img src="./assets/exulgor-drawing.png" style="width: 25vw;" alt="exulgor"/>
+  <img src="./assets/alien-lime.png" style="width: 25vw;" alt="exulgor-alien"/><br />
+  <img src="./assets/exulgor-drawing.png" style="width: 25vw;" alt="exulgor-text"/>
 </div>
 
 [![pages-build-deployment](https://github.com/thoresonjd/react-portfolio/actions/workflows/pages/pages-build-deployment/badge.svg?branch=gh-pages)](https://github.com/thoresonjd/react-portfolio/actions/workflows/pages/pages-build-deployment)
 [![License](https://img.shields.io/github/license/thoresonjd/react-portfolio)](LICENSE)
 ![Stars](https://img.shields.io/github/stars/thoresonjd/react-portfolio?logo=github&style=social)
 
-## Created by
-Justin Thoreson a.k.a. Exulgor
+## Attribution
+Created solely by [Justin Thoreson](https://github.com/thoresonjd), a.k.a., Exulgor.
 
 ## Description
 My personal portfolio website portraying elements of my background including education, experience, and projects.
@@ -38,4 +38,13 @@ The scanlines and flickering provide the illusion that the website is being disp
 ![GoDaddy](https://img.shields.io/badge/GoDaddy-1adddb?style=for-the-badge)
 
 ## Usage
-Permission is granted, to any that seek usage of this software, to fork and modify it under the condition that the creator, myself, Justin Thoreson, shall be recognized through proper attribution. Please cite my name and provide a reference to the original copy of this software in the formal documentation. See the [license](LICENSE) for further details. Thanks! :)
+Permission is granted, to any that seek usage of this software, to fork and modify it under the condition that the
+creator, myself, Justin Thoreson, shall be recognized through proper attribution.
+
+**Please maintain the original commit history to appropriately attribute authorship, and please cite my name and
+provide a reference to the original copy of this software in the formal documentation. Furthermore, please remove
+my original content and branding.**
+
+See the [license](LICENSE) for further details.
+
+Thanks! :)
