@@ -15,6 +15,9 @@ html, body {
 
 .page-main {
   flex: 1 0 auto;
+  /* Lets a page grow to fill the screen (see screenPage in styles.ts) */
+  display: flex;
+  flex-direction: column;
 }
 
 html {
@@ -112,15 +115,26 @@ body {
     left: 0;
     bottom: 0;
     right: 0;
+    /* Phone browsers with toolbars over the page (iOS Safari) end fixed layers above the toolbar; this reaches under it */
+    min-height: 100lvh;
     z-index: 100;
     pointer-events: none;
-    background: 
+    background:
       linear-gradient(rgba(var(--color-glow-rgb), 0.14) 50%, rgba(0, 0, 0, 0.28) 50%),
       linear-gradient(90deg, rgba(var(--color-accent-deep-rgb), 0.07), rgba(var(--color-glow-rgb), 0.045), rgba(var(--color-accent-deep-rgb), 0.07));
-    background-size: 
+    background-size:
       100% 2px,
       1px 100%;
-    box-shadow: inset 0 0 80px #000; /* Vignette */
+  }
+
+  /*
+   * Vignette, on mouse-driven screens only. On phones the browser's own bars cover the screen edges,
+   * so its dark bottom edge landed partway up the page as a shadow across the footer.
+   */
+  @media (hover: hover) and (pointer: fine) {
+    body::before {
+      box-shadow: inset 0 0 80px #000;
+    }
   }
 
   /* Flicker */
@@ -132,6 +146,7 @@ body {
     left: 0;
     bottom: 0;
     right: 0;
+    min-height: 100lvh;
     opacity: 0;
     z-index: 100;
     pointer-events: none;
@@ -166,12 +181,6 @@ body {
 }
 
 /* --- Home: name only — glitch via text-shadow + skew (no extra layers / bars behind text) --- */
-
-/* Everything after the UFO sits above its tractor beam */
-.home-glitch-hero > *:not(:first-child) {
-  position: relative;
-  z-index: 1;
-}
 
 .home-glitch-hero {
   margin: auto;

@@ -1,20 +1,6 @@
 {
 	"name": "Your Name",
 	"tagline": "IT services & web development",
-	"stats": [
-		{
-			"value": "50+",
-			"label": "Clients helped"
-		},
-		{
-			"value": "24h",
-			"label": "Average reply"
-		},
-		{
-			"value": "5 yrs",
-			"label": "In the field"
-		}
-	],
 	"booking": "https://cal.com/your-username",
 	"links": [
 		{
