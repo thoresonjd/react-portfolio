@@ -46,9 +46,13 @@ html::-webkit-scrollbar {
 
 /* Fonts */
 
+/* Preloaded from index.html so it's ready before the first render (the UFO intro measures its letters) */
 @font-face {
   font-family: 'press-start';
-  src: url(./assets/fonts/press-start-2p-regular.ttf);
+  src: url(./assets/fonts/press-start-2p-regular.woff2) format('woff2'),
+    url(./assets/fonts/press-start-2p-regular.ttf) format('truetype');
+  /* Pixel headings stay hidden for a moment rather than flashing in a fallback font */
+  font-display: block;
 }
 
 /* Cursors from https://www.cursors-4u.com */
@@ -87,6 +91,23 @@ body {
   background: var(--color-background) !important;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   transition: background-color 0.4s ease;
+}
+
+/*
+ * Background particles, fixed behind everything from the first frame. Until tsParticles starts
+ * it is a plain canvas in the page flow, about 200px tall, which pushed the footer up mid-screen.
+ */
+#tsparticles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* The library loads after the page, so the stars fade in rather than popping on */
+  animation: stars-in 1.4s ease-out both;
+}
+
+@keyframes stars-in {
+  from { opacity: 0; }
 }
 
 /* UFO lights blink in sequence (delays set per light in Ufo.tsx) */

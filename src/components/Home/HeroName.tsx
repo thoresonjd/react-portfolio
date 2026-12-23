@@ -33,6 +33,9 @@ const UFO_ASPECT: number = 10 / 16;
 const BEAM_TOP: number = 0.72;
 /** Seconds between visits, picked at random in this range */
 const VISIT_DELAY_MS: [number, number] = [8000, 14000];
+/** The name's font (see App.css) and how long the intro waits for it */
+const PIXEL_FONT: string = '"press-start"';
+const FONT_TIMEOUT_MS: number = 4000;
 
 /** The intro plays once per visit, not every time you come back to the home page */
 let introPlayed: boolean = false;
@@ -187,8 +190,17 @@ const HeroNameBase: React.FC<Props> = ({ name, onReady }: Props): JSX.Element =>
 
 		/** Flies across the whole screen, sweeping the beam over the name as each letter appears */
 		const intro = async (): Promise<void> => {
-			// Let the page's zoom-in finish so the letters are where they'll stay
-			await wait(450);
+			/*
+			 * The letters have to be in the pixel font before they're measured: in the fallback font the name
+			 * is narrower (it can even fit on one line on phones), so the beam would land in the wrong places.
+			 * Give up waiting after a few seconds rather than never playing.
+			 */
+			await Promise.race([
+				document.fonts.load(`1em ${PIXEL_FONT}`).catch(() => undefined),
+				wait(FONT_TIMEOUT_MS)
+			]);
+			// Let the page's zoom-in (225ms) finish so the letters are where they'll stay
+			await wait(280);
 			const geo: Geometry = measure();
 			const startX: number = -geo.ufoWidth - 24;
 			const endX: number = geo.layerWidth + 24;

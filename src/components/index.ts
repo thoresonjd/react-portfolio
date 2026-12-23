@@ -6,8 +6,8 @@ import Projects from './Projects';
 import Contact from './Contact';
 import NotFound from './404';
 import Footer from './Footer';
-import Particles from './Particles';
 import ScrollBar from './ScrollBar';
+// Particles is left out on purpose: App.tsx loads it lazily, and exporting it here would bundle it up front
 
 export {
 	Router,
@@ -18,6 +18,5 @@ export {
 	Contact,
 	NotFound,
 	Footer,
-	Particles,
 	ScrollBar
 };
