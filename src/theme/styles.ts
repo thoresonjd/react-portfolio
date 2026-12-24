@@ -544,50 +544,6 @@ export const useStyles: any = makeStyles(() => ({
 			opacity: 1
 		}
 	},
-	// Hidden until the UFO has beamed the name down, then fades up (each item sets its own delay)
-	homeReveal: {
-		opacity: 0,
-		transform: 'translateY(10px)',
-		transition: 'opacity 0.6s ease, transform 0.6s ease',
-		'[data-ready="true"] &': {
-			opacity: 1,
-			transform: 'none'
-		}
-	},
-	homeTagline: {
-		fontFamily: MONO,
-		fontSize: 'clamp(0.78rem, 1.5vw, 0.95rem)',
-		fontWeight: 500,
-		letterSpacing: 'clamp(0.16em, 0.6vw, 0.3em)',
-		lineHeight: 1.7,
-		textTransform: 'uppercase',
-		color: colors.TextSoft,
-		maxWidth: '38rem',
-		margin: 'clamp(1rem, 3vh, 1.75rem) 0 clamp(1.75rem, 5vh, 2.75rem)'
-	},
-	// Lights up while the pointer is on it (the letters under it scramble, see useDecode.ts)
-	homeTaglineText: {
-		cursor: 'default',
-		transition: 'color 0.3s ease, text-shadow 0.3s ease',
-		'&:hover': {
-			color: colors.Accent,
-			textShadow: `0 0 12px ${colors.AccentGlow}`
-		}
-	},
-	homeActions: {
-		display: 'flex',
-		flexWrap: 'wrap',
-		justifyContent: 'center',
-		gap: '1rem',
-		// Stacked full width on phones
-		'@media (max-width: 480px)': {
-			flexDirection: 'column',
-			alignSelf: 'stretch',
-			'& > *': {
-				width: '100%'
-			}
-		}
-	},
 	// A planet's glowing horizon along the bottom of the screen, under the UFO's patrol
 	homePlanet: {
 		position: 'absolute',
