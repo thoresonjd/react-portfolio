@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import {
 	Navbar,
 	Home,
@@ -22,7 +22,8 @@ const ScrollToTop: React.FC = (): null => {
 
 export const Router: React.FC = (): JSX.Element => {
 	return (
-		<HashRouter>
+		// Plain URLs like /services; the host has to send unknown paths to index.html (see vercel.json, public/_redirects)
+		<BrowserRouter basename={import.meta.env.BASE_URL}>
 			<ScrollToTop />
 			<Navbar />
 			<main className='page-main'>
@@ -34,6 +35,6 @@ export const Router: React.FC = (): JSX.Element => {
 					<Route path='*' element={<NotFound />} />
 				</Routes>
 			</main>
-		</HashRouter>
+		</BrowserRouter>
 	);
 };

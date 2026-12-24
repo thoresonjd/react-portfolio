@@ -45,8 +45,10 @@ Available icons for `services.json` and `projects.json`: `web`, `support`, `netw
 Available link icons for `about.json`: `mail`, `github`, `gitlab`, `linkedin`, `instagram`, `x`, `discord`, `youtube`, `bluesky`, `soundcloud` (in `src/assets/icons/`; use them as `"icon-path": "assets/icons/x.svg"`). To add another, drop a white SVG in that folder. The X, Discord, YouTube and Bluesky icons are from [Simple Icons](https://simpleicons.org/) (CC0).
 
 ## Deploying
-- **Vercel / Netlify:** import the repo; build command `npm run build`, output directory `build`.
-- **GitHub Pages:** run `npm run deploy`. To use a custom domain, add a `public/CNAME` file containing your domain.
+Pages have plain URLs like `/services`, so the host has to send every path to `index.html`. That's already set up for each host below.
+
+- **Vercel / Netlify:** import the repo; build command `npm run build`, output directory `build`. `vercel.json` and `public/_redirects` handle the routing.
+- **GitHub Pages:** run `npm run deploy`. The build includes a `404.html` copy of the app so links like `/services` load. If the site lives at `username.github.io/repo-name`, set `base` in `vite.config.ts` to `'/repo-name/'`. To use a custom domain instead, add a `public/CNAME` file containing your domain and leave `base` at `'/'`.
 
 ## Tools & Technologies
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)

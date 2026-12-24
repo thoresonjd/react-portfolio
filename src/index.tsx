@@ -6,6 +6,11 @@ import '@fontsource/jetbrains-mono/700.css';
 import './index.css';
 import App from './App';
 
+// Links shared before the switch to plain URLs look like /#/services; send them to /services
+if (window.location.hash.startsWith('#/')) {
+	window.history.replaceState(null, '', import.meta.env.BASE_URL.replace(/\/$/, '') + window.location.hash.slice(1));
+}
+
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
 	<React.StrictMode>
 		<App />
