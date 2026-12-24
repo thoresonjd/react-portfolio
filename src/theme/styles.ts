@@ -461,7 +461,9 @@ export const useStyles: any = makeStyles(() => ({
 		'--ufo-size': 'clamp(52px, 11vmin, 96px)',
 		position: 'relative',
 		width: '100%',
-		paddingTop: 'calc(var(--ufo-size) * 0.9)'
+		paddingTop: 'calc(var(--ufo-size) * 0.9)',
+		// Balances the UFO's room above so the name itself is centered (a margin, so the flight area doesn't grow)
+		marginBottom: 'calc(var(--ufo-size) * 0.9)'
 	},
 	heroWord: {
 		display: 'inline-block',
