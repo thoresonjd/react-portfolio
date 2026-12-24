@@ -110,6 +110,29 @@ body {
   from { opacity: 0; }
 }
 
+/*
+ * iPhone and iPad Safari only draw scrolling page content under their status bar and toolbar, never
+ * fixed layers, so the stars and scanlines stopped in a hard line at both bars. There (index.tsx sets
+ * the ios class) they cover the whole page and scroll with it instead, so they run under the bars too.
+ */
+.ios #root {
+  position: relative;
+}
+
+.ios #root::before,
+.ios #root::after,
+.ios #tsparticles {
+  position: absolute;
+  min-height: 0;
+}
+
+.ios #tsparticles canvas {
+  /* As an inline element it sat on a text line, and the space under that line made the page a few pixels taller */
+  display: block;
+  /* The page-sized canvas is drawn at 1x to keep its memory small (see Particles.tsx); this keeps the squares crisp */
+  image-rendering: pixelated;
+}
+
 /* UFO lights blink in sequence (delays set per light in Ufo.tsx) */
 .ufo-light {
   animation: ufo-blink 1.2s steps(1) infinite;
@@ -127,8 +150,8 @@ body {
   }
 }
 
-  /* Cathode-ray tube monitor scanlines */
-  body::before {
+  /* Cathode-ray tube monitor scanlines (on #root rather than body so they can cover the whole page on iOS, see .ios below) */
+  #root::before {
     content: " ";
     display: block;
     position: fixed;
@@ -136,7 +159,7 @@ body {
     left: 0;
     bottom: 0;
     right: 0;
-    /* Phone browsers with toolbars over the page (iOS Safari) end fixed layers above the toolbar; this reaches under it */
+    /* Still covers the screen while a phone browser's address bar is collapsed */
     min-height: 100lvh;
     z-index: 100;
     pointer-events: none;
@@ -153,13 +176,13 @@ body {
    * so its dark bottom edge landed partway up the page as a shadow across the footer.
    */
   @media (hover: hover) and (pointer: fine) {
-    body::before {
+    #root::before {
       box-shadow: inset 0 0 80px #000;
     }
   }
 
   /* Flicker */
-  body::after {
+  #root::after {
     content: " ";
     display: block;
     position: fixed;
