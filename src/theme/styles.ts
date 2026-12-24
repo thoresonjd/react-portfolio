@@ -66,6 +66,75 @@ const surface = {
 	background: `linear-gradient(180deg, ${colors.AccentWash}, rgba(0, 0, 0, 0.3))`
 };
 
+/**
+ * A size that grows from `min` px on a 340px-wide screen to `max` px at 400px and wider.
+ * The navbar's top row (logo, swatches, menu button) uses these so it shrinks smoothly on
+ * narrow phones instead of wrapping the menu button onto a second line.
+ */
+const navFluid = (min: number, max: number): string => {
+	const perPixel: number = (max - min) / 60;
+	return `clamp(${min}px, calc(${min}px + (100vw - 340px) * ${perPixel.toFixed(4)}), ${max}px)`;
+};
+
+/** How much the HUD buttons' corners are cut off */
+const CORNER_CUT: string = '12px';
+
+/**
+ * A background in `color` with the top-left and bottom-right corners cut off diagonally.
+ * Drawn with gradients rather than clip-path, so drop-shadow glows and focus outlines still show.
+ * `inset` shrinks the cuts, for an inner layer that sits inside a border.
+ */
+const cutCorners = (color: string, box: string = 'border-box', inset: string = '0px'): string => {
+	const cut: string = `calc(${CORNER_CUT} - ${inset})`;
+	return [
+		`linear-gradient(135deg, transparent ${cut}, ${color} calc(${cut} + 0.5px)) left / 50.5% 100% no-repeat ${box}`,
+		`linear-gradient(-45deg, transparent ${cut}, ${color} calc(${cut} + 0.5px)) right / 50.5% 100% no-repeat ${box}`
+	].join(', ');
+};
+
+/** Type, layout and motion shared by the HUD buttons */
+const ctaBase = {
+	display: 'inline-flex',
+	alignItems: 'center',
+	justifyContent: 'center',
+	gap: '0.7rem',
+	fontFamily: MONO,
+	fontSize: '0.8rem',
+	fontWeight: 700,
+	letterSpacing: '0.16em',
+	lineHeight: 1.2,
+	textTransform: 'uppercase' as const,
+	textDecoration: 'none',
+	transition: 'transform 0.2s ease, filter 0.2s ease, color 0.2s ease',
+	'&:focus-visible': {
+		outline: `2px solid ${colors.White}`,
+		outlineOffset: '5px'
+	},
+	'&:hover $ctaArrow, &:focus-visible $ctaArrow': {
+		transform: 'translateX(4px)'
+	},
+	'&:active': {
+		transform: 'translateY(1px)',
+		filter: 'none'
+	}
+};
+
+/** Soft cone of light shining down from a UFO, cut to the given clip-path polygon */
+const lightBeam = (shape: string) => ({
+	position: 'absolute' as const,
+	zIndex: -1,
+	pointerEvents: 'none' as const,
+	// Softens the cone's edges. It sits on the parent because a clip-path would cut a blur on the same element sharp again
+	filter: 'blur(8px)',
+	'&::before': {
+		content: '""',
+		position: 'absolute' as const,
+		inset: 0,
+		clipPath: shape,
+		background: 'linear-gradient(180deg, rgba(var(--color-glow-rgb), 0.45), rgba(var(--color-glow-rgb), 0.16) 55%, rgba(var(--color-glow-rgb), 0))'
+	}
+});
+
 export const useStyles: any = makeStyles(() => ({
 
 	/*** Navbar ***/
@@ -78,28 +147,20 @@ export const useStyles: any = makeStyles(() => ({
 			padding: '1rem 0.25rem !important'
 		}
 	},
+	// The logo, swatches and menu button shrink together on narrow phones (see navFluid)
 	brand: {
-		height: '3em !important',
-		'@media (max-width: 360px)': {
-			height: '2.5em !important'
-		}
+		height: `${navFluid(50, 60)} !important`
 	},
 	brandLink: {
-		'@media (max-width: 360px)': {
-			marginRight: '0.5rem !important'
-		}
+		marginRight: `${navFluid(8, 16)} !important`
 	},
 	// Sits between the logo and the menu button on phones, at the far right on desktop
 	paletteSwitcher: {
 		display: 'flex',
 		alignItems: 'center',
-		gap: '0.6rem',
+		gap: navFluid(7, 10),
 		marginLeft: 'auto',
-		marginRight: '0.75rem',
-		'@media (max-width: 360px)': {
-			gap: '0.45rem',
-			marginRight: '0.4rem'
-		},
+		marginRight: navFluid(6, 12),
 		'@media (min-width: 992px)': {
 			order: 3,
 			marginLeft: '1rem',
@@ -127,9 +188,7 @@ export const useStyles: any = makeStyles(() => ({
 		margin: 'auto 0',
 		borderColor: colors.Transparent,
 		backgroundColor: colors.Transparent,
-		'@media (max-width: 360px)': {
-			padding: '0.25rem 0.4rem !important'
-		},
+		padding: `0.25rem ${navFluid(6, 12)} !important`,
 		'&:focus, &:active': {
 			outline: '0 !important',
 			boxShadow: 'none !important'
@@ -179,6 +238,13 @@ export const useStyles: any = makeStyles(() => ({
 		margin: '0 auto',
 		padding: '0 clamp(1.25rem, 5vw, 3rem) clamp(3rem, 8vh, 5rem)',
 		boxSizing: 'border-box'
+	},
+	// A page that fills exactly the space between the navbar and footer (no scrolling when it fits)
+	screenPage: {
+		flex: '1 1 auto',
+		display: 'flex',
+		flexDirection: 'column',
+		paddingBottom: 0
 	},
 	pageHeader: {
 		textAlign: 'center',
@@ -275,38 +341,57 @@ export const useStyles: any = makeStyles(() => ({
 		...surface,
 		padding: 'clamp(1.4rem, 4vw, 2.25rem)'
 	},
-	// Solid pixel button with a hard offset shadow; the page's main action
+	// Solid button with two corners cut off, HUD style; the page's main action
 	ctaPrimary: {
-		display: 'inline-flex',
-		alignItems: 'center',
-		gap: '0.75rem',
-		fontFamily: PIXEL,
-		fontSize: '0.85rem',
-		lineHeight: 1.4,
-		textTransform: 'lowercase',
-		textDecoration: 'none',
+		...ctaBase,
+		position: 'relative',
+		overflow: 'hidden',
 		color: colors.Black,
-		backgroundColor: colors.Accent,
+		background: cutCorners(colors.Accent),
 		border: 'none',
 		padding: '1.05rem 1.6rem',
-		boxShadow: `5px 5px 0 ${colors.AccentDeep}`,
-		transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+		// A streak of light runs across it every few seconds
+		'&::after': {
+			content: '""',
+			position: 'absolute',
+			inset: 0,
+			pointerEvents: 'none',
+			background: 'linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%)',
+			// Keeps the streak out of the cut-off corners
+			WebkitMask: cutCorners('#000'),
+			mask: cutCorners('#000'),
+			transform: 'translateX(-100%)',
+			animation: '$sheen 6s ease-in-out 2s infinite'
+		},
 		'&:hover, &:focus-visible': {
 			color: colors.Black,
 			textDecoration: 'none',
-			transform: 'translate(-2px, -2px)',
-			boxShadow: `7px 7px 0 ${colors.AccentDeep}, 0 0 28px ${colors.AccentGlow}`
+			transform: 'translateY(-2px)',
+			filter: `drop-shadow(0 0 14px ${colors.AccentGlow})`
+		}
+	},
+	// Outlined partner to ctaPrimary, with the same cut corners
+	ctaSecondary: {
+		...ctaBase,
+		color: colors.Accent,
+		// The border is drawn by the background's outer layers showing through this transparent one
+		border: '1px solid transparent',
+		padding: 'calc(1.05rem - 1px) calc(1.6rem - 1px)',
+		background: `${cutCorners(colors.Background, 'padding-box', '0.41px')}, ${cutCorners(colors.AccentLine)}`,
+		'&:hover, &:focus-visible': {
+			color: colors.White,
+			textDecoration: 'none',
+			transform: 'translateY(-2px)',
+			background: `${cutCorners('color-mix(in srgb, var(--color-accent-deep) 22%, var(--color-background))', 'padding-box', '0.41px')}, ${cutCorners(colors.Accent)}`,
+			filter: `drop-shadow(0 0 12px ${colors.AccentGlow})`
+		}
+	},
+	'@keyframes sheen': {
+		'0%': {
+			transform: 'translateX(-100%)'
 		},
-		'&:focus-visible': {
-			outline: `2px solid ${colors.White}`,
-			outlineOffset: '6px'
-		},
-		'&:hover $ctaArrow, &:focus-visible $ctaArrow': {
-			transform: 'translateX(4px)'
-		},
-		'&:active': {
-			transform: 'translate(3px, 3px)',
-			boxShadow: `2px 2px 0 ${colors.AccentDeep}`
+		'25%, 100%': {
+			transform: 'translateX(100%)'
 		}
 	},
 	ctaArrow: {
@@ -358,89 +443,151 @@ export const useStyles: any = makeStyles(() => ({
 
 	/*** Home ***/
 
-	homeContainer: {
-		minHeight: 'calc(100vh - 250px)',
-		display: 'flex',
-		alignItems: 'center'
-	},
-	homeUfo: {
+	// Holds the planet behind the content (isolated so its z-index: -1 stays in front of the stars)
+	homeScreen: {
 		position: 'relative',
-		width: 'clamp(88px, 12vw, 132px)',
-		marginBottom: 'clamp(0.5rem, 2vh, 1.25rem)',
-		animation: '$float 6s ease-in-out infinite',
-		'& svg': {
-			display: 'block',
-			width: '100%',
-			height: 'auto',
-			filter: `drop-shadow(0 0 14px ${colors.AccentGlow})`
+		isolation: 'isolate'
+	},
+	homeContainer: {
+		flex: '1 1 auto',
+		display: 'flex',
+		alignItems: 'center',
+		// The bottom padding keeps the hero centered in the sky above the planet
+		padding: 'clamp(0.75rem, 3vh, 2rem) 0 clamp(3rem, 9vh, 6rem)'
+	},
+	// The name, with room above it for the UFO's flight path (see HeroName.tsx)
+	heroName: {
+		// Shrinks on short screens too, so the hero fits one screen on laptops
+		'--ufo-size': 'clamp(52px, 11vmin, 96px)',
+		position: 'relative',
+		width: '100%',
+		paddingTop: 'calc(var(--ufo-size) * 0.9)'
+	},
+	heroWord: {
+		display: 'inline-block',
+		whiteSpace: 'nowrap'
+	},
+	heroLetter: {
+		display: 'inline-block'
+	},
+	// Before the UFO has beamed the name down
+	heroNamePending: {
+		'& $heroLetter': {
+			opacity: 0
 		}
 	},
-	// Tractor beam shining down onto the name
-	homeBeam: {
+	// Screen-wide, so the UFO can fly in from the edges; clipped sideways so it never adds a horizontal scroll
+	flightLayer: {
 		position: 'absolute',
-		top: '78%',
+		top: 0,
+		bottom: 0,
 		left: '50%',
-		width: '320%',
-		height: 'clamp(120px, 22vh, 210px)',
-		transform: 'translateX(-50%)',
-		clipPath: 'polygon(40% 0, 60% 0, 100% 100%, 0 100%)',
-		background: 'linear-gradient(180deg, rgba(var(--color-glow-rgb), 0.35), rgba(var(--color-glow-rgb), 0))',
-		zIndex: -1,
+		width: '100vw',
+		marginLeft: '-50vw',
+		overflowX: 'clip',
 		pointerEvents: 'none',
-		animation: '$beam 4s ease-in-out infinite'
+		zIndex: 2
+	},
+	flyer: {
+		position: 'absolute',
+		top: 0,
+		left: 0,
+		zIndex: 0,
+		width: 'var(--ufo-size)',
+		visibility: 'hidden'
+	},
+	flyerSaucer: {
+		display: 'block',
+		width: '100%',
+		height: 'auto',
+		filter: `drop-shadow(0 0 12px ${colors.AccentGlow})`,
+		animation: '$hover 1.6s ease-in-out infinite'
+	},
+	'@keyframes hover': {
+		'0%, 100%': {
+			transform: 'translateY(-3px)'
+		},
+		'50%': {
+			transform: 'translateY(3px)'
+		}
+	},
+	// Size and shape are set from HeroName.tsx for each trip; rings of light run along it
+	tractorBeam: {
+		position: 'absolute',
+		top: '72%',
+		left: 0,
+		zIndex: -1,
+		opacity: 0,
+		transform: 'scaleY(0)',
+		transformOrigin: '50% 0',
+		pointerEvents: 'none',
+		backgroundImage: [
+			'linear-gradient(180deg, transparent 0 7px, rgba(255, 255, 255, 0.22) 7px 10px)',
+			'linear-gradient(180deg, rgba(var(--color-glow-rgb), 0.6), rgba(var(--color-glow-rgb), 0.12))'
+		].join(', '),
+		backgroundSize: '100% 10px, 100% 100%',
+		animation: '$beamRings 0.45s linear infinite'
+	},
+	'@keyframes beamRings': {
+		from: {
+			backgroundPosition: '0 0, 0 0'
+		},
+		to: {
+			backgroundPosition: '0 10px, 0 0'
+		}
 	},
 	'@keyframes beam': {
 		'0%, 100%': {
-			opacity: 0.55
+			opacity: 0.7
 		},
 		'50%': {
 			opacity: 1
 		}
 	},
-	homeTerminal: {
-		fontFamily: PIXEL,
-		fontSize: 'clamp(0.95rem, 2.8vw, 1.45rem)',
-		lineHeight: 1.6,
-		minHeight: '1.6em',
-		color: colors.White,
-		margin: 'clamp(1.25rem, 3vh, 2rem) 0 clamp(2rem, 5vh, 3rem)'
-	},
-	homePrompt: {
-		color: colors.Accent,
-		marginRight: '0.6em'
-	},
-	cursor: {
-		display: 'inline-block',
-		width: '0.6em',
-		height: '1em',
-		marginLeft: '0.15em',
-		verticalAlign: '-0.1em',
-		backgroundColor: colors.Accent,
-		boxShadow: `0 0 10px ${colors.AccentGlow}`,
-		animation: '$blink 1s steps(1) infinite'
-	},
-	'@keyframes blink': {
-		'50%': {
-			opacity: 0
+	// A planet's glowing horizon along the bottom of the screen, under the UFO's patrol
+	homePlanet: {
+		position: 'absolute',
+		bottom: 0,
+		left: '50%',
+		width: '100vw',
+		marginLeft: '-50vw',
+		height: 'clamp(80px, 15vh, 160px)',
+		overflow: 'hidden',
+		pointerEvents: 'none',
+		zIndex: -1,
+		// Atmosphere
+		'&::before': {
+			content: '""',
+			position: 'absolute',
+			inset: 0,
+			background: 'radial-gradient(ellipse 60% 90% at 50% 100%, rgba(var(--color-glow-rgb), 0.32), transparent 70%)',
+			animation: '$atmosphere 7s ease-in-out infinite'
+		},
+		// The planet: a huge circle whose top edge is the horizon, lit along its rim
+		'&::after': {
+			content: '""',
+			position: 'absolute',
+			top: '48%',
+			left: '50%',
+			width: '400vw',
+			aspectRatio: '1 / 1',
+			transform: 'translateX(-50%)',
+			borderRadius: '50%',
+			background: 'radial-gradient(circle at 50% 0%, rgba(var(--color-glow-rgb), 0.3), var(--color-background) 6%)',
+			boxShadow: [
+				'0 0 0 1px rgba(var(--color-glow-rgb), 0.7)',
+				'0 -4px 30px rgba(var(--color-glow-rgb), 0.5)',
+				'inset 0 14px 40px rgba(var(--color-glow-rgb), 0.22)'
+			].join(', ')
 		}
 	},
-	homeStats: {
-		display: 'grid',
-		gridTemplateColumns: 'repeat(3, 1fr)',
-		gap: '1rem',
-		width: '100%',
-		maxWidth: '640px',
-		margin: 'clamp(2.5rem, 7vh, 4rem) auto 0',
-		paddingTop: '1.75rem',
-		borderTop: `1px dashed ${colors.AccentLine}`
-	},
-	statValue: {
-		display: 'block',
-		fontFamily: PIXEL,
-		fontSize: 'clamp(1rem, 3vw, 1.5rem)',
-		color: colors.Accent,
-		textShadow: `0 0 16px ${colors.AccentGlow}`,
-		marginBottom: '0.6rem'
+	'@keyframes atmosphere': {
+		'0%, 100%': {
+			opacity: 0.75
+		},
+		'50%': {
+			opacity: 1
+		}
 	},
 
 	/*** Services ***/
@@ -891,29 +1038,34 @@ export const useStyles: any = makeStyles(() => ({
 	/*** 404 ***/
 
 	notFound: {
-		minHeight: 'calc(100vh - 190px)',
+		flex: '1 1 auto',
 		display: 'flex',
 		flexDirection: 'column',
 		alignItems: 'center',
 		justifyContent: 'center',
 		textAlign: 'center',
-		padding: '2rem 0 4rem'
+		padding: 'clamp(1rem, 4vh, 2rem) 0'
 	},
 	notFoundUfo: {
 		position: 'relative',
-		width: 'clamp(120px, 22vw, 200px)',
-		marginBottom: 'clamp(4rem, 14vh, 7rem)',
+		width: 'clamp(96px, min(22vw, 20vh), 200px)',
+		marginBottom: 'clamp(2rem, 9vh, 7rem)',
 		animation: '$drift 7s ease-in-out infinite',
 		'& svg': {
 			display: 'block',
 			width: '100%',
 			height: 'auto',
 			filter: `drop-shadow(0 0 16px ${colors.AccentGlow})`
-		},
-		'& $homeBeam': {
-			width: '180%',
-			height: 'clamp(90px, 16vh, 150px)'
 		}
+	},
+	notFoundBeam: {
+		...lightBeam('polygon(40% 0, 60% 0, 100% 100%, 0 100%)'),
+		top: '78%',
+		left: '50%',
+		width: '180%',
+		height: 'clamp(70px, 14vh, 150px)',
+		transform: 'translateX(-50%)',
+		animation: '$beam 5s ease-in-out infinite'
 	},
 	'@keyframes drift': {
 		'0%, 100%': {
@@ -925,14 +1077,14 @@ export const useStyles: any = makeStyles(() => ({
 	},
 	notFoundCode: {
 		fontFamily: PIXEL,
-		fontSize: 'clamp(3rem, 12vw, 5.5rem)',
+		fontSize: 'clamp(2.5rem, min(12vw, 12vh), 5.5rem)',
 		color: colors.Accent,
 		textShadow: `0 0 30px ${colors.AccentGlow}`,
 		margin: 0
 	},
 	notFoundText: {
 		maxWidth: '440px',
-		margin: '1.25rem auto 2.5rem !important'
+		margin: 'clamp(0.75rem, 2vh, 1.25rem) auto clamp(1.5rem, 4vh, 2.5rem) !important'
 	},
 
 	/*** Shared animation ***/

@@ -15,6 +15,9 @@ html, body {
 
 .page-main {
   flex: 1 0 auto;
+  /* Lets a page grow to fill the screen (see screenPage in styles.ts) */
+  display: flex;
+  flex-direction: column;
 }
 
 html {
@@ -43,9 +46,13 @@ html::-webkit-scrollbar {
 
 /* Fonts */
 
+/* Preloaded from index.html so it's ready before the first render (the UFO intro measures its letters) */
 @font-face {
   font-family: 'press-start';
-  src: url(./assets/fonts/press-start-2p-regular.ttf);
+  src: url(./assets/fonts/press-start-2p-regular.woff2) format('woff2'),
+    url(./assets/fonts/press-start-2p-regular.ttf) format('truetype');
+  /* Pixel headings stay hidden for a moment rather than flashing in a fallback font */
+  font-display: block;
 }
 
 /* Cursors from https://www.cursors-4u.com */
@@ -86,6 +93,23 @@ body {
   transition: background-color 0.4s ease;
 }
 
+/*
+ * Background particles, fixed behind everything from the first frame. Until tsParticles starts
+ * it is a plain canvas in the page flow, about 200px tall, which pushed the footer up mid-screen.
+ */
+#tsparticles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* The library loads after the page, so the stars fade in rather than popping on */
+  animation: stars-in 1.4s ease-out both;
+}
+
+@keyframes stars-in {
+  from { opacity: 0; }
+}
+
 /* UFO lights blink in sequence (delays set per light in Ufo.tsx) */
 .ufo-light {
   animation: ufo-blink 1.2s steps(1) infinite;
@@ -112,15 +136,26 @@ body {
     left: 0;
     bottom: 0;
     right: 0;
+    /* Phone browsers with toolbars over the page (iOS Safari) end fixed layers above the toolbar; this reaches under it */
+    min-height: 100lvh;
     z-index: 100;
     pointer-events: none;
-    background: 
+    background:
       linear-gradient(rgba(var(--color-glow-rgb), 0.14) 50%, rgba(0, 0, 0, 0.28) 50%),
       linear-gradient(90deg, rgba(var(--color-accent-deep-rgb), 0.07), rgba(var(--color-glow-rgb), 0.045), rgba(var(--color-accent-deep-rgb), 0.07));
-    background-size: 
+    background-size:
       100% 2px,
       1px 100%;
-    box-shadow: inset 0 0 80px #000; /* Vignette */
+  }
+
+  /*
+   * Vignette, on mouse-driven screens only. On phones the browser's own bars cover the screen edges,
+   * so its dark bottom edge landed partway up the page as a shadow across the footer.
+   */
+  @media (hover: hover) and (pointer: fine) {
+    body::before {
+      box-shadow: inset 0 0 80px #000;
+    }
   }
 
   /* Flicker */
@@ -132,6 +167,7 @@ body {
     left: 0;
     bottom: 0;
     right: 0;
+    min-height: 100lvh;
     opacity: 0;
     z-index: 100;
     pointer-events: none;
@@ -166,12 +202,6 @@ body {
 }
 
 /* --- Home: name only — glitch via text-shadow + skew (no extra layers / bars behind text) --- */
-
-/* Everything after the UFO sits above its tractor beam */
-.home-glitch-hero > *:not(:first-child) {
-  position: relative;
-  z-index: 1;
-}
 
 .home-glitch-hero {
   margin: auto;

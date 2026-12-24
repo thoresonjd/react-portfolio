@@ -29,8 +29,8 @@ All the text lives in `src/db/`, so you can replace the sample content without t
 
 | What | Where |
 | --- | --- |
-| Name, tagline, home page stats, booking link, social links | `src/db/about.json` (set `booking` to `""` to hide the "Book a call" link; every entry in `links` shows as an icon in the footer, and the first `mailto:` link is where the contact form sends) |
-| Services, prices and features | `src/db/services.json` (titles also feed the typing line on the home page and the contact form's topics) |
+| Name, tagline, booking link, social links | `src/db/about.json` (set `booking` to `""` to hide the "Book a call" links; every entry in `links` shows as an icon in the footer, and the first `mailto:` link is where the contact form sends) |
+| Services, prices and features | `src/db/services.json` (titles also feed the contact form's topics) |
 | "How it works" steps on the Services page | `src/db/process.json` |
 | Projects | `src/db/projects.json` (the first one is shown large; add `"image": "file.jpg"` and put the file in `src/assets/images/projects/` to replace the icon cover) |
 | Navbar logo | `src/assets/images/logo.png` |

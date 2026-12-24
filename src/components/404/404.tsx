@@ -12,11 +12,11 @@ export const NotFound: React.FC = (): JSX.Element => {
 	return (
 		<>
 			<TabTitle title='Page not found' />
-			<div className={classes.page}>
+			<div className={`${classes.page} ${classes.screenPage}`}>
 				<div className={classes.notFound}>
 					<div className={classes.notFoundUfo} aria-hidden='true'>
 						<Ufo />
-						<span className={classes.homeBeam} />
+						<span className={classes.notFoundBeam} />
 					</div>
 					<h1 className={classes.notFoundCode}>404</h1>
 					<Typography className={classes.sectionTitle} component='p'>Lost in space</Typography>
