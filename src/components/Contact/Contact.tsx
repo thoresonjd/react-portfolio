@@ -4,7 +4,7 @@ import { Avatar, Typography } from '@mui/material';
 import TabTitle from '../TabTitle';
 import { ContactForm } from './ContactForm';
 import { useStyles } from '../../theme';
-import avatar from '../../assets/images/alien.png';
+import avatar from '../../assets/images/ufo.png';
 import about from '../../db/about.json';
 
 interface AboutLink {

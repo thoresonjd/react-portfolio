@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Alien Portfolio Template</h1>
-  <img src="./assets/alien.png" style="width: 25vw;" alt="alien"/><br />
+  <img src="./assets/ufo.png" style="width: 25vw;" alt="ufo"/><br />
   <img src="./assets/logo.png" style="width: 25vw;" alt="logo"/>
 </div>
 
@@ -60,6 +60,9 @@ Pages have plain URLs like `/services`, so the host has to send every path to `i
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![ESLint](https://img.shields.io/badge/eslint-3A33D1?style=for-the-badge&logo=eslint&logoColor=white)
+
+## Attribution
+This project is based on the original [portfolio website](https://github.com/thoresonjd/react-portfolio) created solely by [Justin Thoreson](https://github.com/thoresonjd).
 
 ## License
 MIT. See [LICENSE](LICENSE).
